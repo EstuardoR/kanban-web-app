@@ -1,8 +1,8 @@
 //? Lambda entry, wrappea app con serverless-http
 import serverless from "serverless-http";
 import {
-  APIGatewayProxyEvent,
-  APIGatewayProxyResult,
+  APIGatewayProxyEventV2,
+  APIGatewayProxyResultV2,
   Context,
 } from "aws-lambda";
 import app from "./app";
@@ -12,10 +12,10 @@ const expressHandler = serverless(app);
 
 // ? FASE INVOKE: Se ejecuta en cada petición entrante
 export const handler = async (
-  event: APIGatewayProxyEvent,
+  event: APIGatewayProxyEventV2,
   context: Context,
-): Promise<APIGatewayProxyResult> => {
+): Promise<APIGatewayProxyResultV2> => {
   context.callbackWaitsForEmptyEventLoop = false;
 
-  return (await expressHandler(event, context)) as APIGatewayProxyResult;
+  return (await expressHandler(event, context)) as APIGatewayProxyResultV2;
 };
